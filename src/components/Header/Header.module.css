@@ -1,0 +1,130 @@
+.header {
+  height: var(--header-height);
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.projectColorDot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--border-radius-full);
+  flex-shrink: 0;
+}
+
+.projectTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.searchContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  color: var(--foreground-tertiary);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchInput {
+  width: 220px;
+  background-color: var(--background-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-full);
+  padding: 8px 12px 8px 36px;
+  font-size: 0.85rem;
+  color: var(--foreground);
+  transition: all var(--transition-normal);
+}
+
+.searchInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+  background-color: var(--background-secondary);
+  width: 300px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-full);
+  color: var(--foreground-secondary);
+  border: 1px solid var(--border);
+  background-color: var(--background-secondary);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.actionButton:hover {
+  color: var(--foreground);
+  background-color: var(--background-tertiary);
+  border-color: var(--border-hover);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-full);
+  background: linear-gradient(135deg, #a78bfa, #818cf8);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+  user-select: none;
+}
+
+.avatar:hover {
+  border-color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .searchInput {
+    width: 140px;
+  }
+  .searchInput:focus {
+    width: 180px;
+  }
+}

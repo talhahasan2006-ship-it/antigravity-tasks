@@ -1,0 +1,242 @@
+/* UI Primitives CSS Stylesheet */
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 16px;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  box-shadow: var(--shadow-md), var(--primary-glow) 0px 0px 8px;
+}
+
+.secondary {
+  background-color: var(--background-tertiary);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--background-secondary);
+  border-color: var(--border-hover);
+}
+
+.danger {
+  background-color: var(--danger-light);
+  color: var(--danger-foreground);
+  border: 1px solid var(--danger-light);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+}
+
+.ghost {
+  color: var(--foreground-secondary);
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--background-tertiary);
+  color: var(--foreground);
+}
+
+.iconOnly {
+  padding: 8px;
+  border-radius: var(--border-radius-sm);
+  aspect-ratio: 1;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-full);
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.badgeLow {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.badgeMedium {
+  background-color: var(--warning-light);
+  color: var(--warning-foreground);
+}
+
+.badgeHigh {
+  background-color: var(--danger-light);
+  color: var(--danger-foreground);
+}
+
+.badgeSuccess {
+  background-color: var(--success-light);
+  color: var(--success-foreground);
+}
+
+/* Form Inputs */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.label {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--foreground-secondary);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-sm);
+  padding: 10px 14px;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+}
+
+.textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--foreground-tertiary);
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--border-hover);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+  background-color: var(--background-secondary);
+}
+
+/* Modal Overlay & Transitions */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modalContainer {
+  background-color: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  animation: modalScaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.modalClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--border-radius-full);
+  color: var(--foreground-tertiary);
+  transition: all var(--transition-fast);
+}
+
+.modalClose:hover {
+  background-color: var(--background-tertiary);
+  color: var(--foreground);
+}
+
+.modalBody {
+  padding: 24px;
+  overflow-y: auto;
+  max-height: calc(85vh - 140px);
+}
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background-color: var(--background-tertiary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
